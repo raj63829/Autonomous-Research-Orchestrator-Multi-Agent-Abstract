@@ -1,0 +1,164 @@
+Here is the step-by-step guide to run and use the **Autonomous Research Orchestrator** on your system:
+
+---
+
+### Step 1: Set Up API Keys (.env)
+Create a `.env` file in the root directory of your project:
+`c:\Users\rajsh\Desktop\research-orchestrator\.env`
+
+Paste the following variables and replace them with your credentials:
+```env
+# Anthropic Claude API (Used for Planning, Verifying, Summarizing, and Citations)
+ANTHROPIC_API_KEY=your-anthropic-api-key-here
+
+# Tavily AI Search API (Used for Web Search Agent)
+TAVILY_API_KEY=your-tavily-api-key-here
+
+# Optional: GitHub Personal Access Token (Increases rate limits for GitHub Search Agent)
+# GITHUB_TOKEN=your-github-token-here
+```
+To get a **GitHub Personal Access Token (PAT)**, follow these steps:
+
+### Option 1: Fine-Grained Personal Access Token (Recommended)
+This is the modern, more secure method that allows you to limit permissions to specific repositories and actions.
+
+1. Log in to your account on [GitHub](https://github.com).
+2. Click your profile photo in the top-right corner and select **Settings**.
+3. In the left sidebar, scroll down to the bottom and click **Developer settings**.
+4. In the left sidebar under **Personal access tokens**, click **Fine-grained tokens**.
+5. Click **Generate new token**.
+6. Configure the token details:
+   - **Token name**: e.g., `Research Orchestrator Search`
+   - **Expiration**: Select an expiration date (e.g., 30, 60, or 90 days).
+   - **Repository access**: Choose **All repositories** or **Only select repositories** depending on what you want the agent to see.
+   - **Permissions**: Under **Repository permissions**, you usually only need **Metadata (Read-only)** to search public info. If you are searching code in private/public repos, grant **Contents (Read-only)**.
+7. Scroll to the bottom and click **Generate token**.
+8. **Copy the token immediately** (it starts with `github_pat_`). You won't be able to see it again.
+
+---
+
+### Option 2: Classic Personal Access Token (Simpler but broader access)
+This is the older token format, which uses broad scopes rather than fine-grained repository permissions.
+
+1. Go to **Settings** > **Developer settings** > **Personal access tokens** > **Tokens (classic)**.
+2. Click **Generate new token** > **Generate new token (classic)**.
+3. Configure the token details:
+   - **Note**: e.g., `Research Orchestrator`
+   - **Expiration**: Select an expiration date.
+   - **Select scopes**: 
+     - For searching public repositories only, you don't need to select any scopes (an unscoped token is sufficient to increase rate limits).
+     - For searching private repositories, check the `repo` scope.
+4. Scroll to the bottom and click **Generate token**.
+5. **Copy the token immediately** (it starts with `ghp_`).
+
+---
+
+### Adding it to your project
+Once copied, open your [.env](file:///c:/Users/rajsh/Desktop/research-orchestrator/.env) file and paste it there:
+
+```env
+GITHUB_TOKEN=ghp_yourActualTokenHere
+```
+---
+
+### Step 2: Start the FastAPI Backend
+Open a terminal, activate your Python virtual environment, and run the backend:
+
+```powershell
+# Navigate to the project folder
+cd c:\Users\rajsh\Desktop\research-orchestrator
+
+# Create a virtual environment
+python -m venv venv
+
+# Activate it (Windows PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# Install packages
+pip install -r requirements.txt python-docx
+
+# Start the FastAPI server
+
+
+----
+```
+*The backend API documentation is now live at `http://localhost:8000/docs`.*
+
+---
+
+### Step 3: Start the Next.js Frontend
+Open a **separate** terminal and run the React client dashboard:
+
+```powershell
+# Navigate to the frontend folder
+cd c:\Users\rajsh\Desktop\research-orchestrator\frontend
+
+# Install node dependencies
+npm install
+
+# Start the frontend dev server
+npm run dev
+```
+*The React user interface is now live at `http://localhost:3000`.*
+
+---
+
+### Step 4: Using the Application
+1. **Open the Dashboard**: Navigate to `http://localhost:3000` in your web browser.
+2. **Execute Research**: 
+   - Type a research topic (e.g. *"Research latest AI coding assistants 2026"* or *"Compare transformer architectures for small language models"*) in the input console.
+   - Click **Launch Agents**.
+3. **Monitor Live Progress**:
+   - The **Active Agent Pipeline Visualization** flowchart will highlight each agent in blue (glowing) as it executes and green as it completes. You will see *Web Search*, *Academic*, and *GitHub* agents run in parallel.
+   - The **Execution Log** console will stream real-time logs (e.g. how many tasks were generated, papers retrieved, or if a verification retry loop was triggered).
+4. **Browse & Download Dossiers**:
+   - Once completed, the **Research Dossier** panel will appear at the bottom.
+   - Use the tabs (*Executive Summary*, *Academic Papers*, *GitHub Code*, *Citations*, *Full Report*) to read the parsed contents.
+   - Click the download buttons at the top right to download print-ready **PDFs** or Word **DOCX** files directly to your device.
+5. **View History**:
+   - Use the **Research Archive** sidebar to search and click on previous research runs to inspect their executive summaries.
+-------------------------
+To run this project from scratch, you will need to start both the **FastAPI Backend** and the **Next.js Frontend**. 
+
+Here are the step-by-step instructions for Windows:
+
+---
+
+### Step 1: Configure Environment Variables (`.env`)
+Before starting, ensure your API keys are configured. Open the [`.env`](file:///c:/Users/rajsh/Desktop/research-orchestrator/.env) file in the root directory and supply your keys:
+* **`GEMINI_API_KEY`**: Required for LLM reasoning (set to a valid Google Gemini key).
+* **`TAVILY_API_KEY`**: (Optional) Used for Web Search. If not provided, the project will gracefully bypass web search and rely on Academic & GitHub sources.
+
+---
+
+### Step 2: Start the FastAPI Backend
+Open a terminal in the root directory (`C:\Users\rajsh\Desktop\research-orchestrator`) and run:
+
+```powershell
+# 1. Activate the Python virtual environment
+.\venv\Scripts\activate
+
+# 2. Run the FastAPI development server
+uvicorn app.main:app --reload --port 8000
+```
+*Your backend will be live at: **`http://localhost:8000`***
+
+---
+
+### Step 3: Start the Next.js Frontend
+Open a **second, separate terminal** in the root directory and run:
+
+```powershell
+# 1. Navigate to the frontend folder
+cd frontend
+
+# 2. Start the Next.js development server
+npm run dev
+```
+*Your frontend dashboard will be live at: **`http://localhost:3000`*** (or `http://localhost:3001` if port 3000 is occupied).
+
+---
+
+### Step 4: Access the Dashboard
+Once both servers are running, open your web browser and go to:
+👉 **[http://localhost:3000](http://localhost:3000)**
